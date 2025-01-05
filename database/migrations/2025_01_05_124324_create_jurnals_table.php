@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('jurnals', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('id_user');
             $table->foreignId('id_pasien')->constrained('pasien')->onDelete('cascade');
             $table->integer('tingkat_mood');
             $table->text('catatan');

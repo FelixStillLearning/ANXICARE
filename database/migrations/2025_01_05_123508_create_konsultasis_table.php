@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('konsultasis', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('id_user');
             $table->foreignId('id_psikolog')->constrained('psikolog')->onDelete('cascade');
             $table->foreignId('id_pasien')->constrained('pasien')->onDelete('cascade');
             $table->datetime('tanggal_konsultasi');

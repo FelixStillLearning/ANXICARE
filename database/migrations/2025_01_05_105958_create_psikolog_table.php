@@ -26,10 +26,6 @@ return new class extends Migration
             $table->decimal('biaya_konsultasi', 10, 2)->nullable();
             $table->boolean('status_aktif')->default(true);
             $table->timestamps();
-        
-            // Tambahkan indeks untuk performa
-            $table->index('nama');
-            $table->index('spesialisasi');
 
         });
     }

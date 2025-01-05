@@ -47,7 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
     
     // User Dashboard
-    Route::middleware('role:pasien')->get('/pasien/dashboard', [PasienController::class, 'dashboard'])->name('pasien.dashboard');
+    Route::middleware('role:pasien')->get('/pasien/dashboard', [PasienController::class, 'index'])->name('pasien.dashboard');
     
     // Psikolog Dashboard
     Route::middleware('role:psikolog')->get('/psikolog/dashboard', [PsikologController::class, 'index'])->name('psikolog.dashboard');

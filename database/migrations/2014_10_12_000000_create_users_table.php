@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
-            $table->string('role')->default('pasien');
+            $table->enum('role', ['admin', 'pasien','psikolog'])->default('pasien');
 
 
         });

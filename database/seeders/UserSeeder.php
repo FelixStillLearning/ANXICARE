@@ -20,6 +20,8 @@ class UserSeeder extends Seeder
             'email' => 'admin@example.com',
             'password' => Hash::make('password'),
             'role' => 'admin',
+            'jenis_kelamin' => 'L',
+            'no_hp' => '081234567890',
         ]);
 
         User::create([
@@ -27,6 +29,8 @@ class UserSeeder extends Seeder
             'email' => 'pasien@example.com',
             'password' => Hash::make('password'),
             'role' => 'pasien',
+            'jenis_kelamin' => 'P',
+            'no_hp' => '081234567891',
         ]);
 
         User::create([
@@ -34,6 +38,8 @@ class UserSeeder extends Seeder
             'email' => 'psikolog@example.com',
             'password' => Hash::make('password'),
             'role' => 'psikolog',
+            'jenis_kelamin' => 'L',
+            'no_hp' => '081234567892',
         ]);
     }
 }

@@ -14,11 +14,8 @@ return new class extends Migration
         Schema::create('psikolog', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->string('nama', 100);
             $table->text('alamat')->nullable(); // Ubah ke text untuk alamat panjang
             $table->string('foto', 100)->nullable();
-            $table->string('jenis_kelamin', 10); // Fleksibel jika ada opsi baru
-            $table->string('no_telp', 15);
             $table->date('tanggal_lahir');
             $table->string('spesialisasi', 100)->nullable();
             $table->integer('pengalaman_tahun')->nullable();

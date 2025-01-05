@@ -15,15 +15,14 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_user');
             $table->foreign('id_user')->references('id')->on('users')->onDelete('cascade');
-            $table->string('no_telp', 15)->nullable();
             $table->date('tanggal_lahir')->nullable();
-            $table->enum('jenis_kelamin', ['L', 'P'])->nullable();
             $table->text('alamat')->nullable();
+            $table->string('foto', 100)->nullable();
             $table->text('riwayat_penyakit')->nullable();
             $table->enum('tingkat_kecemasan', ['ringan', 'sedang', 'berat'])->nullable();
             $table->text('gejala')->nullable();
             $table->enum('preferensi_psikolog', ['pria', 'wanita', 'tidak_peduli'])->nullable();
-            $table->enum('status_pernikahan', ['Belum Menikah', 'Menikah', 'Cerai'])->nullable();
+            $table->enum('status_pernikahan', ['Belum Menikah', 'Menikah'])->nullable();
             $table->string('pekerjaan', 100)->nullable();
             $table->string('kontak_darurat', 15)->nullable();
             $table->text('catatan_psikolog')->nullable();

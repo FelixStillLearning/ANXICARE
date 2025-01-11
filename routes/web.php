@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\PsikologController;
 use App\Http\Controllers\AdminPasienController;
+use App\Http\Controllers\AdminPsikologController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -47,6 +48,7 @@ Route::middleware('auth')->group(function () {
     // Admin Dashboard
     Route::middleware('role:admin')->get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
         Route::resource('admin/pasiens', AdminPasienController::class)->names('admin.pasiens');
+        Route::resource('admin/psikologs', AdminPsikologController::class)->names('admin.psikologs');
     
     // User Dashboard
     Route::middleware('role:pasien')->get('/pasien/dashboard', [PasienController::class, 'index'])->name('pasien.dashboard');

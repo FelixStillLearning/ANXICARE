@@ -19,6 +19,11 @@ class AdminPasienController extends Controller
         return view('admin.pasiens.create');
     }
 
+    public function show()
+    {
+        //
+    }
+
     public function store(PasienRequest $request)
     {
         Pasien::create($request->validated());

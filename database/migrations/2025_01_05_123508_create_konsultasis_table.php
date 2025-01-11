@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('konsultasis', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_psikolog')->constrained('psikolog')->onDelete('cascade');
-            $table->foreignId('id_pasien')->constrained('pasien')->onDelete('cascade');
+            $table->foreignId('id_psikolog')->constrained('psikologs')->onDelete('cascade');
+            $table->foreignId('id_pasien')->constrained('pasiens')->onDelete('cascade');
             $table->datetime('tanggal_konsultasi');
             $table->enum('status_konsultasi', ['terjadwal', 'berlangsung', 'selesai', 'dibatalkan']);
             $table->text('keluhan_awal')->nullable();

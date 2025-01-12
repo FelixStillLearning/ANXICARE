@@ -7,6 +7,7 @@ use App\Http\Controllers\PsikologController;
 use App\Http\Controllers\AdminPasienController;
 use App\Http\Controllers\AdminPsikologController;
 use App\Http\Controllers\AdminJadwalPsikologController;
+use App\Http\Controllers\AdminUserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -51,6 +52,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('admin/pasiens', AdminPasienController::class)->names('admin.pasiens');
         Route::resource('admin/psikologs', AdminPsikologController::class)->names('admin.psikologs');
         Route::resource('admin/jadwal_psikologs', AdminJadwalPsikologController::class)->names('admin.jadwal_psikologs');
+        Route::resource('admin/users', AdminUserController::class)->names('admin.users');
     
     // User Dashboard
     Route::middleware('role:pasien')->get('/pasien/dashboard', [PasienController::class, 'index'])->name('pasien.dashboard');

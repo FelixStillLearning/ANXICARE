@@ -10,6 +10,7 @@ use App\Http\Controllers\AdminJadwalPsikologController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminKonsultasiController;
 use App\Http\Controllers\AdminRatingController;
+use App\Http\Controllers\AdminPaymentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -57,6 +58,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('admin/users', AdminUserController::class)->names('admin.users');
         Route::resource('admin/konsultasis', AdminKonsultasiController::class)->names('admin.konsultasis');
         Route::resource('admin/ratings', AdminRatingController::class)->names('admin.ratings');
+        Route::resource('admin/payments', AdminPaymentController::class)->names('admin.payments');
     
     // User Dashboard
     Route::middleware('role:pasien')->get('/pasien/dashboard', [PasienController::class, 'index'])->name('pasien.dashboard');

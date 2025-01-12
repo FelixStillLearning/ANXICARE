@@ -17,7 +17,14 @@ class AdminPsikologController extends Controller
 
     public function create()
     {
-        $users = User::all();
+        // Ambil semua ID user yang sudah digunakan di tabel `psikologs`
+        $usedIds = Psikolog::pluck('id_user');
+
+        // Filter users dengan role 'psikolog' yang belum digunakan
+        $users = User::where('role', 'psikolog')
+                    ->whereNotIn('id', $usedIds)
+                    ->get();
+
         return view('admin.psikologs.create', compact('users'));
     }
 
@@ -29,7 +36,6 @@ class AdminPsikologController extends Controller
     public function store(PsikologRequest $request)
     {
         $validated = $request->validated();
-
         Psikolog::create($validated);
 
         return redirect()->route('admin.psikologs.index')->with('success', 'Psikolog created successfully.');
@@ -37,8 +43,16 @@ class AdminPsikologController extends Controller
 
     public function edit(Psikolog $psikolog)
     {
-        $users = User::all();
-        return view('admin.psikologs.edit', compact('psikolog', 'users'));
+                // Ambil semua ID user yang sudah digunakan di tabel `pasiens`, kecuali ID user yang sedang di-edit
+                $usedIds = Psikolog::where('id', '!=', $psikolog->id)->pluck('id_user');
+
+                // Filter users dengan role 'pasien' yang belum digunakan, atau user yang sedang di-edit
+                $users = User::where('role', 'psikolog')
+                            ->whereNotIn('id', $usedIds)
+                            ->orWhere('id', $psikolog->user_id)
+                            ->get();
+        
+            return view('admin.psikologs.edit', compact('psikolog', 'users'));
     }
 
     public function update(PsikologRequest $request, Psikolog $psikolog)

@@ -14,7 +14,10 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>ID User</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>No HP</th>
+                                <th>Jenis Kelamin</th>
                                 <th>Tanggal Lahir</th>
                                 <th>Alamat</th>
                                 <th>Foto</th>
@@ -36,7 +39,10 @@
                             @foreach($pasiens as $pasien)
                                 <tr>
                                     <td>{{ $pasien->id }}</td>
-                                    <td>{{ $pasien->id_user }}</td>
+                                    <td>{{ $pasien->user->name }}</td>
+                                    <td>{{ $pasien->user->email }}</td>
+                                    <td>{{ $pasien->user->no_hp }}</td>
+                                    <td>{{ $pasien->user->jenis_kelamin }}</td>
                                     <td>{{ $pasien->tanggal_lahir }}</td>
                                     <td>{{ $pasien->alamat }}</td>
                                     <td>{{ $pasien->foto }}</td>

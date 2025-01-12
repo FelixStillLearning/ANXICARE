@@ -11,13 +11,21 @@
                 <div class="p-6 text-gray-900">
                     <form action="{{ route('admin.psikologs.store') }}" method="POST">
                         @csrf
-                        <div class="form-group">
-                            <label for="user_id">User</label>
-                            <select name="user_id" id="user_id" class="form-control">
-                                @foreach($users as $user)
-                                    <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
+                        <!-- Staff Select -->
+                        <div class="mb-4">
+                            <label for="id" class="block text-sm font-medium">Select Psikolog</label>
+                            <select name="id_user" id="id" class="mt-1 block w-full rounded-md border border-gray-300 py-1.5">
+                                <option value="">Select a psikolog Member</option>
+                                @foreach ($users as $s)
+                                    <option value="{{ $s->id }}"
+                                        {{ old('id') == $s->id ? 'selected' : '' }}>
+                                        {{ $s->name}} - {{ $s->jenis_kelamin }} - {{ $s->no_hp }}
+                                    </option>
                                 @endforeach
                             </select>
+                            @error('id_user')
+                                <span class="text-sm text-red-500">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="form-group">
                             <label for="alamat">Alamat</label>

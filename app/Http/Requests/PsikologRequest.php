@@ -14,7 +14,7 @@ class PsikologRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => 'required|exists:users,id',
+            'id_user' => 'required|exists:users,id',
             'alamat' => 'nullable|string',
             'foto' => 'nullable|string|max:100',
             'tanggal_lahir' => 'required|date',

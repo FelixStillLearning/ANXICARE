@@ -10,7 +10,7 @@ class Psikolog extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
+        'id_user',
         'alamat',
         'foto',
         'tanggal_lahir',
@@ -23,6 +23,6 @@ class Psikolog extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'id_user');
     }
 }

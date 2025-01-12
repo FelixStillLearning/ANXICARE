@@ -12,7 +12,7 @@
                     <form action="{{ route('admin.pasiens.update', $pasien) }}" method="POST">
                         @csrf
                         @method('PUT')
-                        <!-- Staff Select -->
+                        <!-- Pasien Select -->
                         <div class="mb-4">
                             <label for="id" class="block text-sm font-medium">Select Pasien</label>
                             <select name="id_user" id="id" class="mt-1 block w-full rounded-md border border-gray-300 py-1.5">

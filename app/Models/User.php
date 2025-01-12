@@ -45,4 +45,17 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function psikolog()
+    {
+        return $this->hasOne(Psikolog::class, 'id_user');
+    }
+
+    public function pasien()
+    {
+        return $this->hasOne(Psikolog::class, 'id_user');
+    }
 }
+
+
+

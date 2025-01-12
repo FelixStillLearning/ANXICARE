@@ -8,4 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Rating extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'id_konsultasi',
+        'rating',
+        'komentar',
+    ];
+
+    public function konsultasi()
+    {
+        return $this->belongsTo(Konsultasi::class, 'id_konsultasi');
+    }
 }

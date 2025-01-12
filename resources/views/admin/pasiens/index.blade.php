@@ -15,7 +15,6 @@
                             <tr>
                                 <th>ID</th>
                                 <th>ID User</th>
-                                <th>Nama</th>
                                 <th>Tanggal Lahir</th>
                                 <th>Alamat</th>
                                 <th>Foto</th>
@@ -38,7 +37,6 @@
                                 <tr>
                                     <td>{{ $pasien->id }}</td>
                                     <td>{{ $pasien->id_user }}</td>
-                                    <td>{{ $pasien->nama }}</td>
                                     <td>{{ $pasien->tanggal_lahir }}</td>
                                     <td>{{ $pasien->alamat }}</td>
                                     <td>{{ $pasien->foto }}</td>

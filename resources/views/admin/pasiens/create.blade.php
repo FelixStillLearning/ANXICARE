@@ -11,9 +11,21 @@
                 <div class="p-6 text-gray-900">
                     <form action="{{ route('admin.pasiens.store') }}" method="POST">
                         @csrf
-                        <div class="form-group">
-                            <label for="id_user">ID User</label>
-                            <input type="number" name="id_user" id="id_user" class="form-control" value="{{ old('id_user') }}">
+                        <!-- Staff Select -->
+                        <div class="mb-4">
+                            <label for="id" class="block text-sm font-medium">Select Pasien</label>
+                            <select name="id_user" id="id" class="mt-1 block w-full rounded-md border border-gray-300 py-1.5">
+                                <option value="">Select a pasien Member</option>
+                                @foreach ($users as $s)
+                                    <option value="{{ $s->id }}"
+                                        {{ old('id') == $s->id ? 'selected' : '' }}>
+                                        {{ $s->name}} - {{ $s->jenis_kelamin }} - {{ $s->no_hp }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('id_user')
+                                <span class="text-sm text-red-500">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="form-group">
                             <label for="tanggal_lahir">Tanggal Lahir</label>

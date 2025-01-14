@@ -1,0 +1,71 @@
+	<!-- js -->
+	<script src="../../vendors/scripts/core.js"></script>
+    <script src="https://kit.fontawesome.com/1cf6ec8ecf.js" crossorigin="anonymous"></script>
+	<script src="../../vendors/scripts/script.min.js"></script>
+	<script src="../../vendors/scripts/process.js"></script>
+	<script src="../../vendors/scripts/layout-settings.js"></script>
+	<script src="../../src/plugins/apexcharts/apexcharts.min.js"></script>
+	<script src="../../src/plugins/datatables/js/jquery.dataTables.min.js"></script>
+	<script src="../../src/plugins/datatables/js/dataTables.bootstrap4.min.js"></script>
+	<script src="../../src/plugins/datatables/js/dataTables.responsive.min.js"></script>
+	<script src="../../src/plugins/datatables/js/responsive.bootstrap4.min.js"></script>
+	<script src="../../vendors/scripts/dashboard.js"></script>
+    @stack('script')
+</body>
+</html>
+
+@if (auth()->user()->role == 'pasien')
+
+<script>
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const overlay = document.querySelector('.overlay');
+    const links = document.querySelectorAll('.nav-links a');
+
+    // Toggle mobile menu
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+    });
+
+    // Close mobile menu when clicking overlay
+    overlay.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+
+    // Close mobile menu when clicking a link
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Handle active state
+            links.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    // Add hover effect for feature cards
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.transform = 'translateY(-5px)';
+            card.style.transition = 'transform 0.3s ease';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+@stack('script')
+</body>
+</html>
+@endif

@@ -11,7 +11,7 @@ class JurnalController extends Controller
      */
     public function index()
     {
-        //
+        return view('pasien.jurnal');
     }
 
     /**

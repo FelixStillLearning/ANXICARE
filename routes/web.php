@@ -4,6 +4,9 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PasienController;
 use App\Http\Controllers\PsikologController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\JurnalController;
+use App\Http\Controllers\KonsultasiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -52,5 +55,8 @@ Route::middleware('auth')->group(function () {
     // Psikolog Dashboard
     Route::middleware('role:psikolog')->get('/psikolog/dashboard', [PsikologController::class, 'index'])->name('psikolog.dashboard');
 });
-
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 require __DIR__.'/auth.php';
+
+Route::get('/konsul', [KonsultasiController::class, 'index']);
+Route::get('/jurnal', [JurnalController::class, 'index']);

@@ -8,4 +8,29 @@ use Illuminate\Database\Eloquent\Model;
 class Pasien extends Model
 {
     use HasFactory;
+
+    // Atribut yang dapat diisi secara massal
+    protected $fillable = [
+        'id_user',
+        'tanggal_lahir',
+        'alamat',
+        'foto',
+        'riwayat_penyakit',
+        'tingkat_kecemasan',
+        'gejala',
+        'preferensi_psikolog',
+        'status_pernikahan',
+        'pekerjaan',
+        'kontak_darurat',
+        'catatan_psikolog',
+        'skor_kesehatan_mental',
+        'terakhir_login',
+        'jumlah_sesi',
+    ];
+
+    // Relasi dengan model User
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'id_user');
+    }
 }

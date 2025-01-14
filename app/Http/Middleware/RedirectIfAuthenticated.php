@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Providers\RouteServiceProvider;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,29 +12,32 @@ class RedirectIfAuthenticated
     /**
      * Handle an incoming request.
      *
+     * @param  \Illuminate\Http\Request  $request
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  string[]  ...$guards
+     * @return \Symfony\Component\HttpFoundation\Response
      */
     public function handle(Request $request, Closure $next, string ...$guards): Response
-{
-    $guards = empty($guards) ? [null] : $guards;
-    
-    foreach ($guards as $guard) {
-        if (Auth::guard($guard)->check()) {
-            $role = Auth::user()->role;
+    {
+        $guards = empty($guards) ? [null] : $guards;
 
-            switch ($role) {
-                case 'admin':
-                    return redirect('/admin/dashboard');
-                case 'psikolog':
-                    return redirect('/psikolog/dashboard');
-                case 'pasien':
-                    return redirect('/pasien/dashboard');
-                default:
-                    return redirect('/home');
+        foreach ($guards as $guard) {
+            if (Auth::guard($guard)->check()) {
+                $role = Auth::user()->role;
+
+                switch ($role) {
+                    case 'admin':
+                        return redirect()->route('admin.dashboard');
+                    case 'psikolog':
+                        return redirect()->route('psikolog.dashboard');
+                    case 'pasien':
+                        return redirect()->route('pasien.dashboard');
+                    default:
+                        return redirect('/home');
+                }
             }
         }
-    }
 
-    return $next($request);
-}
+        return $next($request);
+    }
 }

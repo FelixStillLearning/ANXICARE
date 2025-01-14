@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('jadwal_psikologs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_psikolog')->constrained('psikolog')->onDelete('cascade');
+            $table->foreignId('id_psikolog')->constrained('psikologs')->onDelete('cascade');
             $table->enum('hari', ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']);
             $table->time('jam_mulai');
             $table->time('jam_selesai');

@@ -358,4 +358,30 @@ mailChimp();
             $("#search_input").focus();
         });
 
+        // Function to handle button clicks and update table content dynamically
+        function loadTableContent(contentType) {
+          // Show loading indicator
+          $('#loading-indicator').show();
+          $('#table-content').hide();
+        
+          // Make AJAX request to fetch table content
+          $.ajax({
+              url: '/admin/' + contentType,
+              method: 'GET',
+              success: function(response) {
+                  // Update table content
+                  $('#table-content').html(response);
+                  $('#loading-indicator').hide();
+                  $('#table-content').show();
+        
+                  // Show success message
+                  alert('Table content updated successfully.');
+              },
+              error: function() {
+                  // Handle error
+                  $('#loading-indicator').hide();
+                  alert('Failed to update table content.');
+              }
+          });
+        }
 })(jQuery);	

@@ -11,7 +11,7 @@ class AdminPasienController extends Controller
 {
     public function index()
     {
-        $pasiens = Pasien::all();
+        $pasiens = Pasien::with('user')->get();
         return view('admin.pasiens.index', compact('pasiens'));
     }
 
@@ -36,7 +36,23 @@ class AdminPasienController extends Controller
 
     public function store(PasienRequest $request)
     {
-        Pasien::create($request->validated());
+        $validatedData = $request->validated();
+        $validatedData['tanggal_lahir'] = $validatedData['tanggal_lahir'] ?? null;
+        $validatedData['alamat'] = $validatedData['alamat'] ?? null;
+        $validatedData['foto'] = $validatedData['foto'] ?? null;
+        $validatedData['riwayat_penyakit'] = $validatedData['riwayat_penyakit'] ?? null;
+        $validatedData['tingkat_kecemasan'] = $validatedData['tingkat_kecemasan'] ?? null;
+        $validatedData['gejala'] = $validatedData['gejala'] ?? null;
+        $validatedData['preferensi_psikolog'] = $validatedData['preferensi_psikolog'] ?? null;
+        $validatedData['status_pernikahan'] = $validatedData['status_pernikahan'] ?? null;
+        $validatedData['pekerjaan'] = $validatedData['pekerjaan'] ?? null;
+        $validatedData['kontak_darurat'] = $validatedData['kontak_darurat'] ?? null;
+        $validatedData['catatan_psikolog'] = $validatedData['catatan_psikolog'] ?? null;
+        $validatedData['skor_kesehatan_mental'] = $validatedData['skor_kesehatan_mental'] ?? null;
+        $validatedData['terakhir_login'] = $validatedData['terakhir_login'] ?? null;
+        $validatedData['jumlah_sesi'] = $validatedData['jumlah_sesi'] ?? null;
+
+        Pasien::create($validatedData);
         return redirect()->route('admin.pasiens.index')->with('success', 'Pasien created successfully.');
     }
 
@@ -56,7 +72,23 @@ class AdminPasienController extends Controller
 
     public function update(PasienRequest $request, Pasien $pasien)
     {
-        $pasien->update($request->validated());
+        $validatedData = $request->validated();
+        $validatedData['tanggal_lahir'] = $validatedData['tanggal_lahir'] ?? null;
+        $validatedData['alamat'] = $validatedData['alamat'] ?? null;
+        $validatedData['foto'] = $validatedData['foto'] ?? null;
+        $validatedData['riwayat_penyakit'] = $validatedData['riwayat_penyakit'] ?? null;
+        $validatedData['tingkat_kecemasan'] = $validatedData['tingkat_kecemasan'] ?? null;
+        $validatedData['gejala'] = $validatedData['gejala'] ?? null;
+        $validatedData['preferensi_psikolog'] = $validatedData['preferensi_psikolog'] ?? null;
+        $validatedData['status_pernikahan'] = $validatedData['status_pernikahan'] ?? null;
+        $validatedData['pekerjaan'] = $validatedData['pekerjaan'] ?? null;
+        $validatedData['kontak_darurat'] = $validatedData['kontak_darurat'] ?? null;
+        $validatedData['catatan_psikolog'] = $validatedData['catatan_psikolog'] ?? null;
+        $validatedData['skor_kesehatan_mental'] = $validatedData['skor_kesehatan_mental'] ?? null;
+        $validatedData['terakhir_login'] = $validatedData['terakhir_login'] ?? null;
+        $validatedData['jumlah_sesi'] = $validatedData['jumlah_sesi'] ?? null;
+
+        $pasien->update($validatedData);
         return redirect()->route('admin.pasiens.index')->with('success', 'Pasien updated successfully.');
     }
 

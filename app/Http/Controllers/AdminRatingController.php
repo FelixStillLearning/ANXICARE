@@ -39,17 +39,25 @@ class AdminRatingController extends Controller
     public function update(RatingRequest $request, Rating $rating)
     {
         $validated = $request->validated();
-        $rating->update($validated);
-
-        return redirect()->route('admin.ratings.index')
-            ->with('success', 'Rating updated successfully.');
+        try {
+            $rating->update($validated);
+            return redirect()->route('admin.ratings.index')
+                ->with('success', 'Rating updated successfully.');
+        } catch (\Exception $e) {
+            \Log::error('Error updating rating: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat mengupdate rating');
+        }
     }
 
     public function destroy(Rating $rating)
     {
-        $rating->delete();
-
-        return redirect()->route('admin.ratings.index')
-            ->with('success', 'Rating deleted successfully.');
+        try {
+            $rating->delete();
+            return redirect()->route('admin.ratings.index')
+                ->with('success', 'Rating deleted successfully.');
+        } catch (\Exception $e) {
+            \Log::error('Error deleting rating: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat menghapus rating');
+        }
     }
 }

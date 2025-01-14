@@ -75,6 +75,25 @@
             </div>
         </div>
 
+        <div class="row">
+            <div class="col-md-3">
+                <button class="btn btn-primary" onclick="loadTableContent('users')">Users</button>
+                <button class="btn btn-primary" onclick="loadTableContent('patients')">Patients</button>
+                <button class="btn btn-primary" onclick="loadTableContent('psychologists')">Psychologists</button>
+                <button class="btn btn-primary" onclick="loadTableContent('consultations')">Consultations</button>
+                <button class="btn btn-primary" onclick="loadTableContent('ratings')">Ratings</button>
+                <button class="btn btn-primary" onclick="loadTableContent('schedules')">Schedules</button>
+            </div>
+            <div class="col-md-9">
+                <div id="table-content">
+                    <!-- Table content will be dynamically loaded here -->
+                </div>
+                <div id="loading-indicator" style="display: none;">
+                    Loading...
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>
 @push('script')

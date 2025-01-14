@@ -59,15 +59,23 @@ class AdminPsikologController extends Controller
     {
         $validated = $request->validated();
 
-        $psikolog->update($validated);
-
-        return redirect()->route('admin.psikologs.index')->with('success', 'Psikolog updated successfully.');
+        try {
+            $psikolog->update($validated);
+            return redirect()->route('admin.psikologs.index')->with('success', 'Psikolog updated successfully.');
+        } catch (\Exception $e) {
+            \Log::error('Error updating psikolog: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat mengupdate psikolog');
+        }
     }
 
     public function destroy(Psikolog $psikolog)
     {
-        $psikolog->delete();
-
-        return redirect()->route('admin.psikologs.index')->with('success', 'Psikolog deleted successfully.');
+        try {
+            $psikolog->delete();
+            return redirect()->route('admin.psikologs.index')->with('success', 'Psikolog deleted successfully.');
+        } catch (\Exception $e) {
+            \Log::error('Error deleting psikolog: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat menghapus psikolog');
+        }
     }
 }

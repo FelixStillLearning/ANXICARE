@@ -10,7 +10,7 @@ class AdminUserController extends Controller
 {
     public function index()
     {
-        $users = User::all();
+        $users = User::with('role')->get();
         return view('admin.users.index', compact('users'));
     }
 
@@ -45,17 +45,25 @@ class AdminUserController extends Controller
             unset($validated['password']);
         }
 
-        $user->update($validated);
-
-        return redirect()->route('admin.users.index')
-            ->with('success', 'User updated successfully.');
+        try {
+            $user->update($validated);
+            return redirect()->route('admin.users.index')
+                ->with('success', 'User updated successfully.');
+        } catch (\Exception $e) {
+            \Log::error('Error updating user: ' . $e->getMessage());
+            return back()->with('error', 'An error occurred while updating the user.');
+        }
     }
 
     public function destroy(User $user)
     {
-        $user->delete();
-
-        return redirect()->route('admin.users.index')
-            ->with('success', 'User deleted successfully.');
+        try {
+            $user->delete();
+            return redirect()->route('admin.users.index')
+                ->with('success', 'User deleted successfully.');
+        } catch (\Exception $e) {
+            \Log::error('Error deleting user: ' . $e->getMessage());
+            return back()->with('error', 'An error occurred while deleting the user.');
+        }
     }
 }

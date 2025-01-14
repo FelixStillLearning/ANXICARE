@@ -8,6 +8,10 @@ use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminKonsultasiController;
 use App\Http\Controllers\AdminRatingController;
 use App\Http\Controllers\AdminPaymentController;
+use App\Http\Controllers\JurnalController;
+use App\Http\Controllers\KonsultasiController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -39,5 +43,8 @@ Route::middleware('auth')->group(function () {
     // Psikolog Dashboard
     Route::middleware('role:psikolog')->get('/psikolog/dashboard', [DashboardController::class, 'psikologDashboard'])->name('psikolog.dashboard');
 });
-
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 require __DIR__.'/auth.php';
+
+Route::get('/konsul', [KonsultasiController::class, 'index']);
+Route::get('/jurnal', [JurnalController::class, 'index']);

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
             $table->text('alamat')->nullable(); // Ubah ke text untuk alamat panjang
-            $table->string('foto', 100)->nullable();
+            $table->string('foto', 100)->nullable()->default('porfil.png');
             $table->date('tanggal_lahir');
             $table->string('spesialisasi', 100)->nullable();
             $table->integer('pengalaman_tahun')->nullable();

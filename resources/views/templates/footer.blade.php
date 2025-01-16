@@ -15,6 +15,7 @@
 </html>
 
 @if (auth()->user()->role == 'pasien')
+
 <script>
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');

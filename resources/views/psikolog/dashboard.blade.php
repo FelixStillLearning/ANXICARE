@@ -1,11 +1,9 @@
 @if (Auth()->user()->role == 'pasien')
-    
 @extends('templates.layout')
 @section('content')
 <div class="container py-5">
     <div class="row">
         <!-- Breadcrumb -->
-
 
         <div class="col-lg-4 col-md-5">
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
@@ -44,23 +42,26 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form>
+                        <form action="{{ route('konsul.store') }}" method="POST">
+                            @csrf
                             <div class="mb-3">
                               <label for="exampleInputEmail1" class="form-label">Nama</label>
-                              <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                              <input type="text" class="form-control" id="{{ $pasien->user->name }}" value="{{ $pasien->user->name }}" readonly>
                             </div>
                             <div class="mb-3">
                                 <label for="exampleInputEmail1" class="form-label">Tanggal</label>
-                                <input type="date" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                                <input type="date" class="form-control" id="tanggal_konsultasi" name="tanggal_konsultasi">
                             </div>
                             <div class="mb-3">
                                 <label for="exampleInputEmail1" class="form-label">Lama Konsultasi</label>
-                                <input type="number" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                                <input type="number" class="form-control" id="durasi" name="durasi">
                               </div>
                             <div class="mb-3">
                                 <label for="exampleFormControlTextarea1" class="form-label">Keluhan</label>
-                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                                <textarea class="form-control" id="keluhan_awal" name="keluhan_awal" rows="3"></textarea>
                             </div>
+                            <input type="text" name="id_psikolog" hidden value="{{ $psikolog->id }}">
+                            <input type="text" name="id_pasien" hidden value="{{ $pasien->id }}">
                             <div class="d-flex justify-content-end">
                                 <button type="submit" class="btn btn-primary" style="background-color: #14b8a6; border: none;">Konfirmasi</button>
                             </div>
@@ -126,4 +127,6 @@
     
 @endpush
 @endsection
+@else
+    
 @endif

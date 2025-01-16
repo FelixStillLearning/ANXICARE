@@ -48,7 +48,7 @@ Route::middleware('auth')->group(function () {
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 require __DIR__.'/auth.php';
 
-Route::get('/konsul', [KonsultasiController::class, 'index']);
+Route::resource('konsul', KonsultasiController::class);
 Route::get('/jurnal', [JurnalController::class, 'index']);
 // Route::get('/sPsikolog', [PsikologController::class, 'index']);
 Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');

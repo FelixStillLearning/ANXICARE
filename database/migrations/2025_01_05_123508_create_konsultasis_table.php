@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('id_psikolog')->constrained('psikologs')->onDelete('cascade');
             $table->foreignId('id_pasien')->constrained('pasiens')->onDelete('cascade');
             $table->datetime('tanggal_konsultasi');
-            $table->enum('status_konsultasi', ['terjadwal', 'berlangsung', 'selesai', 'dibatalkan']);
+            $table->enum('status_konsultasi', ['terjadwal', 'berlangsung', 'selesai', 'dibatalkan'])->default('terjadwal');
             $table->text('keluhan_awal')->nullable();
             $table->integer('durasi');
             $table->timestamps();

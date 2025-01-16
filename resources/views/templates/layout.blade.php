@@ -481,6 +481,32 @@ nav {
     object-fit: cover;
 }
 
+main {
+            padding: 2rem 5%;
+        }
+
+.header {
+            padding-top: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+.header h1{
+    color: #006D77;
+    font-size: 2rem;
+}
+
+.tambah-btn {
+            background: #50B5BF;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
 .card h2 {
     color: #006666;
     margin-bottom: 0.5rem;
@@ -756,7 +782,7 @@ nav {
             <a href="/konsul">Konsultasi</a>
             <a href="/jurnal">Jurnal</a>
             <a href="#">Tentang</a>
-            <img src="{{ asset('img/porfil.png') }}" width="50px" alt="User Profile" style="border-radius: 50%;">
+            <img src="{{ asset('img/porfil.png'.Auth::user()->pasien->foto) }}" width="50px" alt="User Profile" style="border-radius: 50%;">
 
             <form method="POST" action="{{ route('logout') }}" class="d-inline-block">
                 @csrf

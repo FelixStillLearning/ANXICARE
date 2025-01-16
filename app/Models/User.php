@@ -53,7 +53,7 @@ class User extends Authenticatable
 
     public function pasien()
     {
-        return $this->hasOne(Psikolog::class, 'user_id');
+        return $this->hasOne(Pasien::class, 'id_user');
     }
 }
 

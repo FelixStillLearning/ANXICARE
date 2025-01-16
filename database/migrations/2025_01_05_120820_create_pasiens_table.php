@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreign('id_user')->references('id')->on('users')->onDelete('cascade');
             $table->date('tanggal_lahir')->nullable();
             $table->text('alamat')->nullable();
-            $table->string('foto', 100)->nullable();
+            $table->string('foto', 100)->default('porfil.png');
             $table->text('riwayat_penyakit')->nullable();
             $table->enum('tingkat_kecemasan', ['ringan', 'sedang', 'berat'])->nullable();
             $table->text('gejala')->nullable();

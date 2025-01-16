@@ -8,9 +8,9 @@
             @foreach ( $psikolog as $p)
             <div class="card">
                 <img src="{{ asset('img/5-Kursus-Digital-Marketing-Online-untuk-Meningkatkan-Keterampilanmu-1-scaled-1.jpg') }}" alt="Dr. Edward Gani">
-                <h2>Dr. Edward Gani, M. Psi.</h2>
-                <p>Spesialisasi di Stress & Anxiety, Relationship, dan Gangguan Kepribadian</p>
-                <button type="button"><a href="{{ url('/psikolog/' . $p->id)}}" class="link-light link-underline-opacity-0">Selengkapnya</></button>
+                <h2>{{ $p->user->name }}</h2>
+                <p>{{ $p->spesialisasi }}</p>
+                <button type="button"><a href="{{ url('/psikolog/' . $p->id)}}" class="link-light link-underline-opacity-0">Selengkapnya</a></button>
             </div>
                 
             @endforeach

@@ -481,6 +481,32 @@ nav {
     object-fit: cover;
 }
 
+main {
+            padding: 2rem 5%;
+        }
+
+.header {
+            padding-top: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+.header h1{
+    color: #006D77;
+    font-size: 2rem;
+}
+
+.tambah-btn {
+            background: #50B5BF;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
 .card h2 {
     color: #006666;
     margin-bottom: 0.5rem;
@@ -578,6 +604,96 @@ nav {
     background: rgba(0,0,0,0.5);
     z-index: 100;
 }
+
+.journal-editor {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+        }
+
+        .editor-header {
+            margin-bottom: 15px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            align-items: center;
+        }
+
+        .toolbar select, .toolbar button {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .editor-content {
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            min-height: 200px;
+            padding: 10px;
+        }
+
+        .containerJ {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+.mood-section {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+        }
+
+        .mood-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .mood-input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .mood-illustration {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .mood-illustration img {
+            width: 550px;
+            height: auto;
+        }
+
+        .mood-description {
+            text-align: center;
+            color: #666;
+            margin: 15px 0;
+        }
+
+        .save-button {
+            width: 100%;
+            padding: 10px;
+            background-color: #14b8a6;
+            color: #ffffff;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            opacity: 0.9;
+        }
 
 .overlay.active {
     display: block;
@@ -701,6 +817,8 @@ nav {
         min-width: 100%;
     }
 
+    
+
     .container h1 {
         font-size: 2rem;
         margin: 1.5rem 0 2rem;
@@ -756,7 +874,7 @@ nav {
             <a href="/konsul">Konsultasi</a>
             <a href="/jurnal">Jurnal</a>
             <a href="#">Tentang</a>
-            <img src="{{ asset('img/porfil.png') }}" width="50px" alt="User Profile" style="border-radius: 50%;">
+            <img src="{{ asset('img/porfil.png'.Auth::user()->pasien->foto) }}" width="50px" alt="User Profile" style="border-radius: 50%;">
 
             <form method="POST" action="{{ route('logout') }}" class="d-inline-block">
                 @csrf

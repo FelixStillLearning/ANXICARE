@@ -48,12 +48,12 @@ class User extends Authenticatable
 
     public function psikolog()
     {
-        return $this->hasOne(Psikolog::class, 'user_id');
+        return $this->hasMany(Psikolog::class, 'id_user');
     }
 
     public function pasien()
     {
-        return $this->hasOne(Psikolog::class, 'user_id');
+        return $this->hasOne(Pasien::class, 'id_user');
     }
 }
 

@@ -16,6 +16,41 @@
 
 @if (auth()->user()->role == 'pasien')
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Toolbar functionality
+        const toolbar = document.querySelector('.toolbar');
+        const editor = document.querySelector('.editor-content');
+
+        toolbar.addEventListener('click', function(e) {
+            if (e.target.closest('button')) {
+                e.preventDefault();
+                const command = e.target.closest('button').dataset.command;
+                document.execCommand(command, false, null);
+            }
+        });
+
+        // Font family and size change handlers
+        const fontFamily = document.querySelector('select:first-of-type');
+        const fontSize = document.querySelector('select:last-of-type');
+
+        fontFamily.addEventListener('change', function() {
+            document.execCommand('fontName', false, this.value);
+        });
+
+        fontSize.addEventListener('change', function() {
+            document.execCommand('fontSize', false, this.value);
+        });
+
+        // Save button handler
+        const saveButton = document.querySelector('.save-button');
+        saveButton.addEventListener('click', function() {
+            // Add your save logic here
+            alert('Jurnal berhasil disimpan!');
+        });
+    });
+</script>
+
+<script>
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
     const overlay = document.querySelector('.overlay');

@@ -14,9 +14,10 @@ return new class extends Migration
         Schema::create('jurnals', function (Blueprint $table) {
             $table->id();
             $table->foreignId('id_pasien')->constrained('pasiens')->onDelete('cascade');
+            $table->string('judul');
             $table->integer('tingkat_mood');
             $table->text('catatan');
-            $table->date('tanggal');
+            $table->dateTime('tanggal');
             $table->timestamps();
         });
     }

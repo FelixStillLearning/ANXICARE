@@ -9,8 +9,10 @@ class Psikolog extends Model
 {
     use HasFactory;
 
+    protected $table = 'psikolog';
+
     protected $fillable = [
-        'id_user',
+        'user_id',
         'alamat',
         'foto',
         'tanggal_lahir',
@@ -21,8 +23,14 @@ class Psikolog extends Model
         'status_aktif',
     ];
 
+    protected $casts = [
+        'tanggal_lahir' => 'date',
+        'biaya_konsultasi' => 'decimal:2',
+        'status_aktif' => 'boolean'
+    ];
+
     public function user()
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

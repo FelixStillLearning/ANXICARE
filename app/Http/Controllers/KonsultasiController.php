@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Psikolog;
 
 class KonsultasiController extends Controller
 {
@@ -11,7 +12,8 @@ class KonsultasiController extends Controller
      */
     public function index()
     {
-        return view('pasien.konsul');
+        $psikolog = Psikolog::all();
+        return view('pasien.konsul', compact('psikolog'));
     }
 
     /**
@@ -35,7 +37,8 @@ class KonsultasiController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $psikolog = Psikolog::with('user')->findOrFail($id);
+        return view('psikolog.dashboard', compact('psikolog'));
     }
 
     /**

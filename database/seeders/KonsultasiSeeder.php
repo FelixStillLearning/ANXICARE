@@ -15,7 +15,7 @@ class KonsultasiSeeder extends Seeder
         $konsultasis = [
             [
                 'id_psikolog' => 1,
-                'id_pasien' => 3,
+                'id_pasien' => 1,
                 'tanggal_konsultasi' => '2023-10-01 10:00:00',
                 'status_konsultasi' => 'terjadwal',
                 'keluhan_awal' => 'Merasa cemas berlebihan',
@@ -23,7 +23,7 @@ class KonsultasiSeeder extends Seeder
             ],
             [
                 'id_psikolog' => 2,
-                'id_pasien' => 4,
+                'id_pasien' => 2,
                 'tanggal_konsultasi' => '2023-10-02 11:00:00',
                 'status_konsultasi' => 'terjadwal',
                 'keluhan_awal' => 'Mengalami kesulitan tidur',
@@ -31,12 +31,13 @@ class KonsultasiSeeder extends Seeder
             ],
             [
                 'id_psikolog' => 3,
-                'id_pasien' => 5,
+                'id_pasien' => 3,
                 'tanggal_konsultasi' => '2023-10-03 09:00:00',
                 'status_konsultasi' => 'terjadwal',
                 'keluhan_awal' => 'Merasa depresi',
                 'durasi' => 60,
-            ]
+            ],
+
         ];
 
         foreach ($konsultasis as $konsultasi) {

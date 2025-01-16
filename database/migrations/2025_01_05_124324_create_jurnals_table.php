@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('judul');
             $table->integer('tingkat_mood');
             $table->text('catatan');
-            $table->date('tanggal');
+            $table->dateTime('tanggal');
             $table->timestamps();
         });
     }

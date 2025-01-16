@@ -33,4 +33,8 @@ class Pasien extends Model
     {
         return $this->belongsTo(User::class, 'id_user');
     }
+
+    public function jurnal(){
+        return $this->hasOne(Jurnal::class, 'id_pasien');
+    }
 }

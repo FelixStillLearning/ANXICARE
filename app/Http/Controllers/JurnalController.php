@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Jurnal;
 use Illuminate\Http\Request;
 
 class JurnalController extends Controller
@@ -11,7 +12,8 @@ class JurnalController extends Controller
      */
     public function index()
     {
-        return view('pasien.jurnal');
+        $jurnal = Jurnal::all();
+        return view('pasien.jurnal', compact('jurnal'));
     }
 
     /**

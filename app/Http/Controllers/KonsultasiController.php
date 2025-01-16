@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Psikolog;
 use App\Models\Konsultasi;
+use App\Models\Payment;
+use App\Models\Pasien;
 use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Expr\New_;
 
@@ -41,7 +43,15 @@ class KonsultasiController extends Controller
 
         $konsultasi->save();
 
-        return view('pasien.payment');
+        $payment = Payment::all(); 
+        $metode_pembayaran = ['cash', 'transfer'];
+        $pasien = Pasien::where('id_user', Auth::user()->id)->firstOrFail();
+        $psikolog = Psikolog::where('id_user', Auth::user()->id)->firstOrFail();
+        $konsultasi = Konsultasi::where('id_pasien', $pasien->id)
+                               ->latest()
+                               ->firstOrFail();
+
+        return view('pasien.payment', compact('payment', 'metode_pembayaran', 'pasien', 'konsultasi', 'psikolog'));
 
     }
 
@@ -67,7 +77,7 @@ class KonsultasiController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        
     }
 
     /**

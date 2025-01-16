@@ -13,6 +13,12 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            PsikologSeeder::class,
+            PasienSeeder::class,
+            JadwalPsikologSeeder::class,
+            KonsultasiSeeder::class,
+            RatingSeeder::class,
+            PaymentSeeder::class,
         ]);
     }
 }

@@ -158,10 +158,10 @@
 				</div>
 
 				<h4 class="weight-600 font-18 pb-10">Sidebar Background</h4>
-				<div class="sidebar-btn-group pb-30 mb-10">
-					<a href="javascript:void(0);" class="btn btn-outline-primary sidebar-light ">White</a>
-					<a href="javascript:void(0);" class="btn btn-outline-primary sidebar-dark active">Dark</a>
-				</div>
+				<<div class="sidebar-btn-group pb-30 mb-10">
+                    <a href="javascript:void(0);" class="btn btn-outline-primary sidebar-light active">White</a>
+                    <a href="javascript:void(0);" class="btn btn-outline-primary sidebar-dark">Dark</a>
+                </div>
 
 				<h4 class="weight-600 font-18 pb-10">Menu Dropdown Icon</h4>
 				<div class="sidebar-radio-group pb-10 mb-10">
@@ -217,7 +217,7 @@
 	<div class="left-side-bar">
 		<div class="brand-logo">
 			<a href="index.html">
-				<img src="../../vendors/images/deskapp-logo.svg" alt="" class="dark-logo">
+				<img src="{{ asset('9801253190.png') }}" alt="" class="dark-logo">
 				<img src="{{ asset('9801253190.png') }}" alt="" class="light-logo">
 			</a>
 			<div class="close-sidebar" data-toggle="left-sidebar-close">
@@ -227,40 +227,45 @@
 		<div class="menu-block customscroll">
 			<div class="sidebar-menu">
 				<ul id="accordion-menu">
-					<li class="dropdown">
-						<a href="dashboard" class="dropdown-toggle no-arrow">
-							<span class="micon dw dw-house-1"></span><span class="mtext">Home</span>
-						</a>
-					</li>
-					<li class="dropdown">
-						<a href="javascript:;" class="dropdown-toggle no-arrow">
-							<span class="micon dw dw-user"></span><span class="mtext">Penggunaa</span>
-						</a>
-					</li>
-					<li class="dropdown">
-						<a href="javascript:;" class="dropdown-toggle no-arrow">
-							<span class="micon dw dw-heart"></span><span class="mtext">Pasien</span>
-						</a>
-					</li>
-					<li>
-						<a href="calendar.html" class="dropdown-toggle no-arrow">
-							<span class="micon dw dw-stethoscope"></span><span class="mtext">Psikolog</span>
-						</a>
-					</li>
-					<li class="dropdown">
-						<a href="javascript:;" class="dropdown-toggle no-arrow">
-							<span class="micon dw dw-chat-3"></span><span class="mtext">Konsultasi</span>
-						</a>
-					</li>
-					<li class="dropdown">
-						<a href="javascript:;" class="dropdown-toggle no-arrow">
-							<span class="micon dw dw-star"></span><span class="mtext">Rating</span>
-						</a>
-					</li>
-                    <li class="dropdown">
-						<a href="javascript:;" class="dropdown-toggle no-arrow">
-							<span class="micon dw dw-calendar-1"></span><span class="mtext">Jadwal Konsultasi</span>
-						</a>
+                <li class="dropdown">
+                    <a href="{{ route('admin.dashboard') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-house-1"></span><span class="mtext">Home</span>
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ route('admin.users.index') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-user"></span><span class="mtext">Pengguna</span>
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ route('admin.pasiens.index') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-heart"></span><span class="mtext">Pasien</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.psikologs.index') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-stethoscope"></span><span class="mtext">Psikolog</span>
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ route('admin.konsultasis.index') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-chat-3"></span><span class="mtext">Konsultasi</span>
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ route('admin.ratings.index') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-star"></span><span class="mtext">Rating</span>
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ route('admin.jadwal_psikologs.index') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-calendar-1"></span><span class="mtext">Jadwal Konsultasi</span>
+                    </a>
+                </li>
+                <li class="dropdown">
+                    <a href="{{ route('admin.payments.index') }}" class="dropdown-toggle no-arrow">
+                        <span class="micon dw dw-money"></span><span class="mtext">Payments</span>
+                    </a>
 					</li>
 				</ul>
 			</div>

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('psikologs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->text('alamat')->nullable(); // Ubah ke text untuk alamat panjang
             $table->string('foto', 100)->nullable();
             $table->date('tanggal_lahir');

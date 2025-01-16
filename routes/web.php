@@ -11,6 +11,7 @@ use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\JurnalController;
 use App\Http\Controllers\KonsultasiController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PsikologController;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +50,7 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name
 require __DIR__.'/auth.php';
 
 Route::resource('konsul', KonsultasiController::class);
+Route::resource('payment', PaymentController::class);
 Route::get('/jurnal', [JurnalController::class, 'index']);
 // Route::get('/sPsikolog', [PsikologController::class, 'index']);
 Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');

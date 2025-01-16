@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('id_konsultasi')->constrained('konsultasis')->onDelete('cascade');
-            $table->string('nomor_invoice', 50)->unique();
-            $table->string('metode_pembayaran', 50);
+            $table->string('nomor_invoice', 20)->unique();
+            $table->enum('metode_pembayaran', ['cash', 'transfer']);
             $table->decimal('jumlah_bayar', 10, 2);
-            $table->enum('status_bayar', ['pending', 'sukses', 'gagal', 'refund']);
+            $table->enum('status_bayar', ['pending', 'sukses', 'gagal', 'refund'])->default('pending');
             $table->timestamp('tanggal_bayar')->useCurrent();
             $table->string('bukti_pembayaran', 255)->nullable();
             $table->timestamps();

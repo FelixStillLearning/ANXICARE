@@ -41,7 +41,7 @@ class KonsultasiController extends Controller
 
         $konsultasi->save();
 
-        return redirect()->back();
+        return view('pasien.payment');
 
     }
 

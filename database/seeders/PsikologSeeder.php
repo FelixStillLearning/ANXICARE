@@ -14,16 +14,6 @@ class PsikologSeeder extends Seeder
     {
         $psikologs = [
             [
-                'id_user' => 2,
-                'alamat' => 'Jl. Menteng Raya No. 15, Jakarta Pusat',
-                'tanggal_lahir' => '1985-06-15',
-                'spesialisasi' => 'Stress & Anxiety, Relationship, dan Gangguan Kepribadian',
-                'pengalaman_tahun' => 12,
-                'gelar' => 'M.Psi., Psikolog',
-                'biaya_konsultasi' => 350000.00,
-                'status_aktif' => 1,
-            ],
-            [
                 'id_user' => 3,
                 'alamat' => 'Jl. Sudirman No. 45, Jakarta Selatan',
                 'tanggal_lahir' => '1980-04-20',

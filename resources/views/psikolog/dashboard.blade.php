@@ -21,32 +21,54 @@
                 <div class="card-body text-center p-4">
                     <div class="d-grid gap-3">
                         <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="btn btn-lg btn-primary" style="background-color: #14b8a6; border: none;">
-                            <i class="far fa-calendar-alt me-2"></i>Jadwalkan Konsultasi
+                            <i class="far fa-calendar-alt me-2"></i> Jadwalkan Konsultasi
                         </button>
+                        
 
-                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                              <div class="modal-content">
-                                <div class="modal-header">
-                                  <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-                                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                  ...
-                                </div>
-                                <div class="modal-footer">
-                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                  <button type="button" class="btn btn-primary">Save changes</button>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-
+                        
                         
                         <p class="text-muted mb-0">
                             <i class="fas fa-tag me-2"></i>
                             Biaya Konsultasi: Rp {{ number_format($psikolog->biaya_konsultasi, 0, ',', '.') }}
                         </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Jadwalkan Konsultasi</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="mb-3">
+                              <label for="exampleInputEmail1" class="form-label">Nama</label>
+                              <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                            </div>
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Tanggal</label>
+                                <input type="date" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                            </div>
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Lama Konsultasi</label>
+                                <input type="number" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                              </div>
+                            <div class="mb-3">
+                                <label for="exampleFormControlTextarea1" class="form-label">Keluhan</label>
+                                <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary" style="background-color: #14b8a6; border: none;">Konfirmasi</button>
+                            </div>
+                          </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="background-color: #E2F6F6; border: none;">Tutup</button>
+                        <button type="button" class="btn btn-primary" style="background-color: #14b8a6; border: none;">Simpan Perubahan</button>
                     </div>
                 </div>
             </div>

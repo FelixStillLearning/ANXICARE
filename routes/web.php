@@ -11,6 +11,8 @@ use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\JurnalController;
 use App\Http\Controllers\KonsultasiController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\PsikologController;
+use Illuminate\Support\Facades\Route;
 
 
 Route::get('/', function () {
@@ -48,3 +50,5 @@ require __DIR__.'/auth.php';
 
 Route::get('/konsul', [KonsultasiController::class, 'index']);
 Route::get('/jurnal', [JurnalController::class, 'index']);
+// Route::get('/sPsikolog', [PsikologController::class, 'index']);
+Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');

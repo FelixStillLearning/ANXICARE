@@ -158,10 +158,10 @@
 				</div>
 
 				<h4 class="weight-600 font-18 pb-10">Sidebar Background</h4>
-				<div class="sidebar-btn-group pb-30 mb-10">
-					<a href="javascript:void(0);" class="btn btn-outline-primary sidebar-light ">White</a>
-					<a href="javascript:void(0);" class="btn btn-outline-primary sidebar-dark active">Dark</a>
-				</div>
+				<<div class="sidebar-btn-group pb-30 mb-10">
+                    <a href="javascript:void(0);" class="btn btn-outline-primary sidebar-light active">White</a>
+                    <a href="javascript:void(0);" class="btn btn-outline-primary sidebar-dark">Dark</a>
+                </div>
 
 				<h4 class="weight-600 font-18 pb-10">Menu Dropdown Icon</h4>
 				<div class="sidebar-radio-group pb-10 mb-10">
@@ -217,7 +217,7 @@
 	<div class="left-side-bar">
 		<div class="brand-logo">
 			<a href="index.html">
-				<img src="../../vendors/images/deskapp-logo.svg" alt="" class="dark-logo">
+				<img src="{{ asset('9801253190.png') }}" alt="" class="dark-logo">
 				<img src="{{ asset('9801253190.png') }}" alt="" class="light-logo">
 			</a>
 			<div class="close-sidebar" data-toggle="left-sidebar-close">

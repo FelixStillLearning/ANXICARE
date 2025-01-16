@@ -9,7 +9,7 @@ class Psikolog extends Model
 {
     use HasFactory;
 
-    protected $table = 'psikolog';
+    protected $table = 'psikologs';
 
     protected $fillable = [
         'user_id',

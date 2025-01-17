@@ -29,7 +29,23 @@ class JurnalController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'judul' => 'required|max:255',
+            'tingkat_mood' => 'required|numeric|min:1|max:10',
+            'catatan' => 'required'
+        ]);
+
+        $journal = new Jurnal();
+        $journal->id_pasien = auth()->id(); // sesuaikan dengan sistem autentikasi Anda
+        $journal->judul = $request->judul;
+        $journal->tingkat_mood = $request->tingkat_mood;
+        $journal->catatan = $request->catatan;
+        $journal->tanggal = now();
+        $journal->save();
+
+        $jurnal = Jurnal::all();
+
+        return view('pasien.jurnal', compact('jurnal'))->with('success', 'Journal berhasil disimpan!');
     }
 
     /**

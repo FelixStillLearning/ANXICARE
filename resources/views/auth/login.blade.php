@@ -95,7 +95,7 @@
                         Halo, selamat datang kembali di Anxicare!
                     </h1>
                     <img 
-                        src="{{ asset('img/welcome-illustration.png') }}" 
+                        src="{{ asset('img/loginNih.png') }}" 
                         alt="Welcome Illustration" 
                         class="absolute inset-0 w-full h-full object-cover"
                     />

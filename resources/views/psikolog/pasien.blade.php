@@ -42,22 +42,6 @@
                 </tbody>
             </table>
         </div>
-
-        <!-- Pagination -->
-        @if($patients->hasPages())
-        <div class="px-6 py-4 bg-white border-t border-gray-200">
-            {{ $patients->links() }}
-        </div>
-        @endif
     </div>
 </div>
-
-@push('styles')
-<style>
-    /* Custom styles for hover effect */
-    .hover\:bg-\[#d5f0f0\]:hover {
-        background-color: #d5f0f0;
-    }
-</style>
-@endpush
 @endsection

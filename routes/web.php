@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminPasienController;
@@ -56,4 +57,5 @@ Route::resource('konsul', KonsultasiController::class);
 Route::resource('payment', PaymentController::class);
 Route::resource('jurnal', JurnalController::class);
 Route::get('/tambah_jurnal', [Tambah_Jurnal_Controller::class, 'index']);
+Route::get('/tentang', [AboutController::class, 'index']);
 Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');

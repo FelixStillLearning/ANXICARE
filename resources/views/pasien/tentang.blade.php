@@ -1,61 +1,191 @@
 @extends('templates.layout')
-@section('container')
+@section('content')
 
-<div>
+<div class="landing-page">
     <!-- Hero Section -->
-    <section style="background-image: url('{{ asset('img/hero-background.jpg') }}'); background-size: cover; background-position: center; height: 60vh; position: relative;">
-        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(13, 148, 136, 0.4); display: flex; align-items: center; justify-content: center;">
-            <h1 style="color: white; font-size: 2rem; font-weight: 600; text-align: center;">
-                Karena Setiap Perasaan Berhak Didengar dan Dimengerti.
-            </h1>
+    <section class="hero">
+        <div class="hero-overlay">
+            <h1 class="hero-title">Karena Setiap Perasaan Berhak Didengar dan Dimengerti.</h1>
         </div>
     </section>
 
     <!-- About Us Section -->
-    <section style="padding: 4rem 1.5rem; background-color: white;">
-        <div style="text-align: center; margin-bottom: 3rem;">
-            <h2 style="font-size: 2rem; font-weight: 600; color: #0d9488;">Tentang Kami</h2>
-            <p style="color: #4b5563; margin-top: 1rem; max-width: 48rem; margin-left: auto; margin-right: auto;">
-                Amicare adalah platform kesehatan mental yang hadir untuk mendampingi perjalananmu menuju jiwa yang lebih tenang dan bahagia.
-            </p>
+    <section class="about">
+        <div class="about-header">
+            <h2>Tentang Kami</h2>
+            <p>Anxicare adalah platform kesehatan mental yang hadir untuk mendampingi perjalananmu menuju jiwa yang lebih tenang dan bahagia.</p>
         </div>
 
         <!-- Features Section -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-            <!-- Feature 1 -->
-            <div style="text-align: center;">
-                <div style="margin-bottom: 1.5rem;">
-                    <img src="{{ asset('img/icon-akses-mudah.png') }}" alt="Akses Mudah" style="width: 4rem; height: 4rem; margin: 0 auto; border-radius: 50%; background-color: #d1fae5; padding: 10px;">
+        <div class="features">
+            <div class="feature-line left"></div>
+            <div class="feature-line right"></div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-hand-holding-medical"></i>
                 </div>
-                <h3 style="font-size: 1.25rem; font-weight: 600; color: #0d9488;">Akses Mudah</h3>
-                <p style="color: #4b5563; margin-top: 0.5rem;">
-                    Layanan tersedia kapan saja dan di mana saja melalui berbagai perangkat.
-                </p>
+                <h3>Akses Mudah</h3>
+                <p>Mempermudah akses ke layanan kesehatan mental berkualitas bagi semua orang.</p>
             </div>
-
-            <!-- Feature 2 -->
-            <div style="text-align: center;">
-                <div style="margin-bottom: 1.5rem;">
-                    <img src="{{ asset('img/icon-refleksi-diri.png') }}" alt="Refleksi Diri" style="width: 4rem; height: 4rem; margin: 0 auto; border-radius: 50%; background-color: #d1fae5; padding: 10px;">
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book-reader"></i>
                 </div>
-                <h3 style="font-size: 1.25rem; font-weight: 600; color: #0d9488;">Refleksi Diri</h3>
-                <p style="color: #4b5563; margin-top: 0.5rem;">
-                    Membantu mengeksplorasi diri untuk memahami kondisi mentalmu.
-                </p>
+                <h3>Refleksi Diri</h3>
+                <p>Membantu pengguna mengenal dan memahami diri sendiri melalui fitur journaling.</p>
             </div>
-
-            <!-- Feature 3 -->
-            <div style="text-align: center;">
-                <div style="margin-bottom: 1.5rem;">
-                    <img src="{{ asset('img/icon-ruang-aman.png') }}" alt="Ruang Aman" style="width: 4rem; height: 4rem; margin: 0 auto; border-radius: 50%; background-color: #d1fae5; padding: 10px;">
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
                 </div>
-                <h3 style="font-size: 1.25rem; font-weight: 600; color: #0d9488;">Ruang Aman</h3>
-                <p style="color: #4b5563; margin-top: 0.5rem;">
-                    Tempat untuk berbagi tanpa rasa takut dengan dukungan profesional.
-                </p>
+                <h3>Ruang Aman</h3>
+                <p>Menyediakan tempat yang nyaman untuk berbagi dan mendapatkan dukungan profesional.</p>
             </div>
         </div>
     </section>
 </div>
+
+<style>
+.landing-page {
+    font-family: 'Poppins', sans-serif;
+}
+
+.feature-icon i {
+    font-size: 2rem;
+    color: #006757; /* Warna teal sesuai brand */
+}
+
+.hero {
+    height: 80vh;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.813), rgba(255, 255, 255, 0.776)), 
+                      url('{{ asset('img/alone.png') }}');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.hero-title {
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-align: center;
+    max-width: 800px;
+}
+
+.about {
+    padding: 5rem 2rem;
+    background: white;
+}
+
+.about-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem auto;
+}
+
+.about-header h2 {
+    color: #006757;
+    font-size: 2.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.about-header p {
+    color: #4B5563;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    gap: 2rem;
+}
+
+.feature-line {
+    position: absolute;
+    height: 2px;
+    background: #E5E7EB;
+    width: 20%;
+    top: 20%;
+}
+
+.feature-line.left {
+    left: 25%;
+}
+
+.feature-line.right {
+    right: 25%;
+}
+
+.feature-card {
+    flex: 1;
+    text-align: center;
+    max-width: 300px;
+}
+
+.feature-icon {
+    background: #E6F7F5;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+}
+
+.feature-icon img {
+    width: 40px;
+    height: 40px;
+}
+
+.feature-card h3 {
+    color: #006757;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #4B5563;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-line {
+        display: none;
+    }
+
+    .feature-card {
+        margin-bottom: 2rem;
+    }
+}
+</style>
 
 @endsection

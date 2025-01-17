@@ -43,16 +43,16 @@ class KonsultasiController extends Controller
 
         $konsultasi->save();
 
-        $payment = Payment::all(); 
+        $payment = Payment::all();
         $metode_pembayaran = ['cash', 'transfer'];
         $pasien = Pasien::where('id_user', Auth::user()->id)->firstOrFail();
-        $psikolog = Psikolog::where('id_user', Auth::user()->id)->firstOrFail();
         $konsultasi = Konsultasi::where('id_pasien', $pasien->id)
-                               ->latest()
-                               ->firstOrFail();
+            ->latest()
+            ->firstOrFail();
+
+        $psikolog = Psikolog::findOrFail($konsultasi->id_psikolog);
 
         return view('pasien.payment', compact('payment', 'metode_pembayaran', 'pasien', 'konsultasi', 'psikolog'));
-
     }
 
     /**
@@ -75,10 +75,7 @@ class KonsultasiController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        
-    }
+    public function update(Request $request, string $id) {}
 
     /**
      * Remove the specified resource from storage.

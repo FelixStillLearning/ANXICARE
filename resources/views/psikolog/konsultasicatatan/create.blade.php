@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('templates.layout')
 
 @section('content')
 <div class="max-w-4xl mx-auto py-6 space-y-6">

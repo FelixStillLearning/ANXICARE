@@ -8,7 +8,7 @@
     <img class="mx-auto d-block" src="{{ asset('img/tax.jpg') }}" alt="">
     <br>
     <div class="d-grid gap-2 col-6 mx-auto">
-        <button class="btn btn-primary" style="background-color: #14b8a6; border: none" type="button">Mulai Konsultasi</button>
+        <button class="btn btn-primary" style="background-color: #14b8a6; border: none" type="button"><a href="/jurnal">Mulai Konsultasi</a></button>
     </div>
 
 </main>

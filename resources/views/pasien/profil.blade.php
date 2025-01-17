@@ -1,4 +1,4 @@
-{{-- resources/views/patient/profile.blade.php --}}
+
 <x-app-layout>
     <div class="bg-teal-500 h-48"></div>
     

@@ -5,11 +5,16 @@
         </h2>
     </x-slot>
 
+    <link rel="stylesheet" href="{{ asset('css/table-styles.css') }}">
+
+    <div class="flex">
+        <x-sidebar />
+
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <div class="flex justify-end mb-4">
+                    <div class="flex justify-start mb-4">
                         <a href="{{ route('admin.users.create') }}" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded shadow-lg">
                             Add New User
                         </a>
@@ -19,12 +24,12 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead>
                                 <tr>
-                                    <th class="px-6 py-3 bg-gray-50 text-left">Name</th>
-                                    <th class="px-6 py-3 bg-gray-50 text-left">Email</th>
-                                    <th class="px-6 py-3 bg-gray-50 text-left">No HP</th>
-                                    <th class="px-6 py-3 bg-gray-50 text-left">Jenis Kelamin</th>
-                                    <th class="px-6 py-3 bg-gray-50 text-left">Role</th>
-                                    <th class="px-6 py-3 bg-gray-50 text-left">Actions</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>No HP</th>
+                                    <th>Jenis Kelamin</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>

@@ -44,7 +44,7 @@ class PaymentController extends Controller
      */
     public function store(Request $request)
     {
-    
+
         // Ambil data konsultasi dan psikolog
         $konsultasi = Konsultasi::findOrFail($request->id_konsultasi);
         $psikolog = Psikolog::findOrFail($konsultasi->id_psikolog);

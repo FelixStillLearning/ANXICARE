@@ -14,8 +14,6 @@
                 </ul>
             </div>
              @endif
-        
-
             
 
             @if (session('success'))

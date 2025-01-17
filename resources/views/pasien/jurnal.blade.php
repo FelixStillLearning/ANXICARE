@@ -3,8 +3,14 @@
 <main>
     <div class="header">
         <h1>Jurnal Saya</h1>
-        <button class="tambah-btn">Tambah</button>
+        <button type="button" class="tambah-btn"><a href="/tambah_jurnal" class="link-light link-underline-opacity-0">Tambah</a></button>
     </div>
+
+    @if(session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
 
     @foreach ($jurnal as $j)
         

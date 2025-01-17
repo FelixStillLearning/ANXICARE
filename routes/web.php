@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminPasienController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PsikologController;
+use App\Http\Controllers\Tambah_Jurnal_Controller;
 use Illuminate\Support\Facades\Route;
 
 
@@ -28,7 +30,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    
+
     // Admin Dashboard
     Route::middleware('role:admin')->group(function () {
         Route::get('/admin/dashboard', [DashboardController::class, 'adminDashboard'])->name('admin.dashboard');
@@ -43,15 +45,15 @@ Route::middleware('auth')->group(function () {
 
     // User Dashboard
     Route::middleware('role:pasien')->get('/pasien/dashboard', [DashboardController::class, 'pasienDashboard'])->name('pasien.dashboard');
-    
+
     // Psikolog Dashboard
     Route::middleware('role:psikolog')->get('/psikolog/dashboard', [DashboardController::class, 'psikologDashboard'])->name('psikolog.dashboard');
 });
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
 
 Route::resource('konsul', KonsultasiController::class);
 Route::resource('payment', PaymentController::class);
 Route::resource('jurnal', JurnalController::class);
-Route::get('/tambah_jurnal', [ChatController::class, 'index']);
+Route::get('/tambah_jurnal', [Tambah_Jurnal_Controller::class, 'index']);
 Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('templates.layout')
 
 @section('content')
 <div class="max-w-2xl mx-auto px-4 py-8">
@@ -22,77 +22,62 @@
         @method('PUT')
 
         <div class="space-y-2">
-            <label for="nama" class="block text-sm font-medium text-gray-700">Nama</label>
-            <input type="text" 
-                    id="nama" 
-                    name="nama" 
-                    value="{{ old('nama', auth()->user()->nama) }}"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500"
-                    placeholder="Masukkan nama">
+            <label for="name" class="block text-sm text-gray-600">Nama</label>
+            <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                value="{{ auth()->user()->name }}" 
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
+            >
         </div>
 
         <div class="space-y-2">
-            <label for="tanggal_lahir" class="block text-sm font-medium text-gray-700">Tanggal lahir</label>
-            <input type="date" 
-                    id="tanggal_lahir" 
-                    name="tanggal_lahir"
-                    value="{{ old('tanggal_lahir', auth()->user()->tanggal_lahir) }}"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500">
+            <label for="email" class="block text-sm text-gray-600">Email</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                value="{{ auth()->user()->email }}" 
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
+            >
         </div>
 
         <div class="space-y-2">
-            <label for="jenis_kelamin" class="block text-sm font-medium text-gray-700">Jenis Kelamin</label>
-            <select id="jenis_kelamin" 
-                    name="jenis_kelamin"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500">
-                <option value="">Pilih jenis kelamin</option>
-                <option value="L" {{ old('jenis_kelamin', auth()->user()->jenis_kelamin) == 'L' ? 'selected' : '' }}>Laki-laki</option>
-                <option value="P" {{ old('jenis_kelamin', auth()->user()->jenis_kelamin) == 'P' ? 'selected' : '' }}>Perempuan</option>
-            </select>
+            <label for="phone" class="block text-sm text-gray-600">No. Handphone</label>
+            <input 
+                type="text" 
+                id="phone" 
+                name="phone" 
+                value="{{ auth()->user()->phone }}" 
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
+            >
         </div>
 
         <div class="space-y-2">
-            <label for="alamat" class="block text-sm font-medium text-gray-700">Alamat</label>
-            <textarea id="alamat" 
-                        name="alamat" 
-                        rows="3"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500"
-                        placeholder="Masukkan alamat">{{ old('alamat', auth()->user()->alamat) }}</textarea>
+            <label for="address" class="block text-sm text-gray-600">Alamat</label>
+            <input 
+                type="text" 
+                id="address" 
+                name="address" 
+                value="{{ auth()->user()->address }}" 
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
+            >
         </div>
 
         <div class="space-y-2">
-            <label for="no_handphone" class="block text-sm font-medium text-gray-700">No. Handphone</label>
-            <input type="tel" 
-                    id="no_handphone" 
-                    name="no_handphone"
-                    value="{{ old('no_handphone', auth()->user()->no_handphone) }}"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500"
-                    placeholder="Masukkan no. handphone">
-        </div>
-
-        <div class="space-y-2">
-            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-            <input type="email" 
-                    id="email" 
-                    name="email"
-                    value="{{ old('email', auth()->user()->email) }}"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500"
-                    placeholder="Masukkan email">
-        </div>
-
-        <div class="space-y-2">
-            <label for="riwayat_penyakit" class="block text-sm font-medium text-gray-700">Riwayat Penyakit</label>
-            <textarea id="riwayat_penyakit" 
-                        name="riwayat_penyakit" 
-                        rows="3"
-                        class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500"
-                        placeholder="Masukkan riwayat penyakit">{{ old('riwayat_penyakit', auth()->user()->riwayat_penyakit) }}</textarea>
+            <label for="bio" class="block text-sm text-gray-600">Bio</label>
+            <textarea 
+                id="bio" 
+                name="bio" 
+                rows="4" 
+                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
+            >{{ auth()->user()->bio }}</textarea>
         </div>
 
         <div class="flex justify-end">
-            <button type="submit" 
-                    class="px-4 py-2 bg-teal-500 text-white rounded-md hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2">
-                Simpan
+            <button type="submit" class="bg-[#57C5B6] text-white px-4 py-2 rounded-md hover:bg-[#45a898] transition-colors duration-200">
+                Simpan Perubahan
             </button>
         </div>
     </form>

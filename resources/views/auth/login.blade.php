@@ -1,4 +1,6 @@
-<x-guest-layout>
+@extends('templates.layout')
+
+@section('container')
     <div class="min-h-screen flex items-center justify-center bg-gray-100">
         <!-- Main Box -->
         <div class="w-full max-w-screen-2xl h-[1200px] bg-white shadow-lg rounded-lg overflow-hidden flex">
@@ -103,4 +105,4 @@
             </div>
         </div>
     </div>
-</x-guest-layout>
+@endsection

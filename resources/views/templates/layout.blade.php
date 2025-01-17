@@ -889,5 +889,71 @@ main {
 @yield('content')
 @include('templates.footer')
 @else
-    
+@extends('layouts.app')
+@section('content')
+<div class="space-y-8">
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Total Pasien -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-gray-500 text-sm">Total Pasien</h3>
+            <p class="text-4xl font-semibold text-[#0C6D7A]">24</p>
+        </div>
+
+        <!-- Konsultasi Hari Ini -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-gray-500 text-sm">Konsultasi Hari Ini</h3>
+            <p class="text-4xl font-semibold text-[#0C6D7A]">3</p>
+        </div>
+
+        <!-- Rating -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <h3 class="text-gray-500 text-sm">Rating</h3>
+            <p class="text-4xl font-semibold text-[#0C6D7A]">4.8</p>
+        </div>
+    </div>
+
+    <!-- Akses Cepat Section -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold text-[#0C6D7A]">Akses Cepat</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Daftar Pasien Card -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-[#0C6D7A] p-2 rounded">
+                            <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="ml-4 text-lg font-medium">Daftar Pasien</h3>
+                    </div>
+                    <p class="text-gray-600">Kelola dan pantau data pasien dengan mudah untuk mendukung proses konsultasi yang lebih efektif.</p>
+                    <button class="bg-[#0C6D7A] text-white px-4 py-2 rounded hover:bg-[#095A66] transition">
+                        Lihat Daftar Pasien
+                    </button>
+                </div>
+            </div>
+
+            <!-- Catatan Konsultasi Card -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-[#0C6D7A] p-2 rounded">
+                            <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="ml-4 text-lg font-medium">Catatan Konsultasi Pasien</h3>
+                    </div>
+                    <p class="text-gray-600">Pantau dan kelola riwayat konsultasi untuk memahami perkembangan pasien secara menyeluruh.</p>
+                    <button class="bg-[#0C6D7A] text-white px-4 py-2 rounded hover:bg-[#095A66] transition">
+                        Lihat Catatan Konsultasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
 @endif

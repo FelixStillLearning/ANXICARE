@@ -11,8 +11,11 @@ class AdminJadwalPsikologController extends Controller
 {
     public function index()
     {
-        $jadwalPsikologs = JadwalPsikolog::with('psikolog.user')->get();
-        return view('admin.jadwal_psikologs.index', compact('jadwalPsikologs'));
+        // Mengambil semua data jadwal psikolog dengan relasi psikolog
+        $jadwal_psikologs = JadwalPsikolog::with('psikolog.user')->get();
+
+        // Mengirim data ke view
+        return view('admin.jadwal_psikologs.index', compact('jadwal_psikologs'));
     }
 
     public function create()

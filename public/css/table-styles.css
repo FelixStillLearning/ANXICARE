@@ -1,0 +1,30 @@
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+thead {
+    background-color: #2196F3; /* Warna biru untuk header */
+    color: white; /* Warna teks putih untuk header */
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #e3f2fd; /* Warna biru muda untuk baris genap */
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #ffffff; /* Warna putih untuk baris ganjil */
+}
+
+tbody tr:hover {
+    background-color: #bbdefb; /* Warna biru lebih gelap untuk baris yang di-hover */
+}
+
+

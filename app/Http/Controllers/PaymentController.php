@@ -44,14 +44,27 @@ class PaymentController extends Controller
      */
     public function store(Request $request)
     {
+    
+        // Ambil data konsultasi dan psikolog
+        $konsultasi = Konsultasi::findOrFail($request->id_konsultasi);
+        $psikolog = Psikolog::findOrFail($konsultasi->id_psikolog);
+    
+        // Hitung total pembayaran yang dibutuhkan
+        $totalAmount = $psikolog->biaya_konsultasi * $konsultasi->durasi;
+    
+        // Validasi jika jumlah bayar kurang
+        if ($request->jumlah_bayar < $totalAmount) {
+            return back()
+                ->withErrors(['jumlah_bayar' => 'Jumlah pembayaran kurang dari total yang harus dibayar (Rp. ' . number_format($totalAmount, 0, ',', '.') . ')'])
+                ->withInput();
+        }
+    
+        // Simpan data pembayaran jika valid
         $payment = new Payment();
         $payment->metode_pembayaran = $request->metode_pembayaran;
         $payment->jumlah_bayar = $request->jumlah_bayar;
         $payment->status_bayar = 'sukses';
         $payment->id_konsultasi = $request->id_konsultasi;
-
-        $payment->save();
-
         return view('pasien.verif_bayar')->with('success', 'Pembayaran Berhasil.');
     }
 

@@ -107,7 +107,7 @@
 }
 
 .mood-section {
-    width: 550px;
+    width: 600px;
 }
 
 .mood-title {
@@ -159,6 +159,46 @@
 
 .save-button:hover {
     background-color: #3a9b94;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .mood-section {
+        width: 100%;
+    }
+
+    .mood-illustration img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .journal-editor {
+        padding: 15px;
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-input {
+        font-size: 18px;
+    }
+
+    .mood-title {
+        font-size: 18px;
+    }
+
+    .save-button {
+        font-size: 14px;
+    }
 }
 </style>
 

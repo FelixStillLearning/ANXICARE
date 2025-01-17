@@ -889,8 +889,7 @@ main {
 @yield('content')
 @include('templates.footer')
 @else
-@extends('layouts.app')
-@section('content')
+
 <div class="space-y-8">
     <!-- Stats Grid -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -955,5 +954,6 @@ main {
         </div>
     </div>
 </div>
-@endsection
+
+
 @endif

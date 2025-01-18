@@ -14,11 +14,12 @@ use App\Http\Controllers\JurnalController;
 use App\Http\Controllers\KonsultasiController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\ChatController;
+use App\Http\Controllers\JadwalKonsulController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PsikologController;
 use App\Http\Controllers\Tambah_Jurnal_Controller;
 use Illuminate\Support\Facades\Route;
-
+use PHPUnit\Framework\Attributes\Group;
 
 Route::get('/', function () {
     return view('welcome');
@@ -45,17 +46,19 @@ Route::middleware('auth')->group(function () {
     });
 
     // User Dashboard
-    Route::middleware('role:pasien')->get('/pasien/dashboard', [DashboardController::class, 'pasienDashboard'])->name('pasien.dashboard');
+    Route::middleware('role:pasien')->group(function (){
+        Route::get('/pasien/dashboard', [DashboardController::class, 'pasienDashboard'])->name('pasien.dashboard');
+        Route::resource('konsul', KonsultasiController::class);
+        Route::resource('payment', PaymentController::class);
+        Route::resource('jurnal', JurnalController::class);
+        Route::get('/jadwal_konsul', [JadwalKonsulController::class, 'index']);
+        Route::get('/tambah_jurnal', [Tambah_Jurnal_Controller::class, 'index']);
+        Route::get('/tentang', [AboutController::class, 'index']);
+        Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');
+    });
 
     // Psikolog Dashboard
     Route::middleware('role:psikolog')->get('/psikolog/dashboard', [DashboardController::class, 'psikologDashboard'])->name('psikolog.dashboard');
 });
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 require __DIR__ . '/auth.php';
-
-Route::resource('konsul', KonsultasiController::class);
-Route::resource('payment', PaymentController::class);
-Route::resource('jurnal', JurnalController::class);
-Route::get('/tambah_jurnal', [Tambah_Jurnal_Controller::class, 'index']);
-Route::get('/tentang', [AboutController::class, 'index']);
-Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');

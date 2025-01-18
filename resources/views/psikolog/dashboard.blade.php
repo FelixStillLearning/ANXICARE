@@ -125,6 +125,7 @@
 @endpush
 @endsection
 @elseif(Auth()->user()->role == "psikolog")
+@extends('templates.layout')
     @section('content')
     <div class="space-y-8">
         <!-- Stats Overview -->
@@ -176,7 +177,7 @@
                         <h3 class="ml-4 text-lg font-medium">Daftar Pasien</h3>
                     </div>
                     <p class="text-gray-600">Kelola dan pantau data pasien dengan mudah untuk mendukung proses konsultasi yang lebih efektif.</p>
-                    <a href="{{ route('psikolog.pasien') }}" class="inline-block">
+                    {{-- <a href="{{ route('psikolog.pasien') }}" class="inline-block"> --}}
                         <button class="bg-[#0C6D7A] text-white px-4 py-2 rounded hover:bg-[#095A66] transition">
                             Lihat Daftar Pasien
                         </button>
@@ -196,7 +197,7 @@
                         <h3 class="ml-4 text-lg font-medium">Catatan Konsultasi Pasien</h3>
                     </div>
                     <p class="text-gray-600">Pantau dan kelola riwayat konsultasi untuk memahami perkembangan pasien secara menyeluruh.</p>
-                    <a href="{{ route('psikolog.konsultasi') }}" class="inline-block">
+                    {{-- <a href="{{ route('psikolog.konsultasi') }}" class="inline-block"> --}}
                         <button class="bg-[#0C6D7A] text-white px-4 py-2 rounded hover:bg-[#095A66] transition">
                             Lihat Catatan Konsultasi
                         </button>

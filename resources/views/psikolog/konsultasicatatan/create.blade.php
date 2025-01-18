@@ -18,77 +18,40 @@
                         name="patient_name" 
                         class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
                         placeholder="Masukkan nama pasien"
-                        required
                     >
-                    @error('patient_name')
-                        <p class="text-red-500 text-sm">{{ $message }}</p>
-                    @enderror
                 </div>
 
-                <!-- Tanggal Konsultasi -->
+                <!-- Judul Catatan -->
                 <div class="space-y-2">
-                    <label for="consultation_date" class="block text-sm text-gray-600">Tanggal Konsultasi</label>
+                    <label for="title" class="block text-sm text-gray-600">Judul Catatan</label>
                     <input 
-                        type="date" 
-                        id="consultation_date" 
-                        name="consultation_date" 
+                        type="text" 
+                        id="title" 
+                        name="title" 
                         class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
-                        required
+                        placeholder="Masukkan judul catatan"
                     >
-                    @error('consultation_date')
-                        <p class="text-red-500 text-sm">{{ $message }}</p>
-                    @enderror
                 </div>
 
-                <!-- Catatan Konsultasi -->
+                <!-- Deskripsi Catatan -->
                 <div class="space-y-2">
-                    <label for="notes" class="block text-sm text-gray-600">Catatan Konsultasi</label>
+                    <label for="description" class="block text-sm text-gray-600">Deskripsi Catatan</label>
                     <textarea 
-                        id="notes" 
-                        name="notes" 
-                        rows="6" 
+                        id="description" 
+                        name="description" 
+                        rows="4" 
                         class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-[#57C5B6] focus:border-transparent"
-                        placeholder="Masukkan catatan konsultasi disini..."
-                        required
+                        placeholder="Masukkan deskripsi catatan"
                     ></textarea>
-                    @error('notes')
-                        <p class="text-red-500 text-sm">{{ $message }}</p>
-                    @enderror
                 </div>
 
-                <!-- Submit Button -->
                 <div class="flex justify-end">
-                    <button 
-                        type="submit" 
-                        class="px-6 py-2 bg-[#57C5B6] text-white rounded-md hover:bg-[#45a898] transition-colors duration-200"
-                    >
-                        Simpan
+                    <button type="submit" class="bg-[#57C5B6] text-white px-4 py-2 rounded-md hover:bg-[#45a898] transition-colors duration-200">
+                        Simpan Catatan
                     </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Set default date to today
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('consultation_date').value = today;
-
-    // Form validation
-    const form = document.querySelector('form');
-    form.addEventListener('submit', function(e) {
-        const notes = document.getElementById('notes').value.trim();
-        const patientName = document.getElementById('patient_name').value.trim();
-
-        if (!notes || !patientName) {
-            e.preventDefault();
-            alert('Semua field harus diisi');
-        }
-    });
-});
-</script>
-@endpush
 @endsection

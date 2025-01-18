@@ -8,7 +8,8 @@
                 <img 
                     src="{{ asset('img/welcome-illustration.png') }}" 
                     alt="Illustration" 
-                    class="w-80 h-auto"
+                    class="w-full h-full object-cover" 
+                    style="object-fit: cover; width: 100%; height: 100%;">
                 />
             </div>
 

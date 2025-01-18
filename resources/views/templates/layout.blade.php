@@ -955,5 +955,5 @@ main {
     </div>
 </div>
 
-
+@yield('content')
 @endif

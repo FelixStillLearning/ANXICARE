@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Pasien;
 
 class DashboardController extends Controller
 {
@@ -46,6 +47,8 @@ class DashboardController extends Controller
      */
     public function psikologDashboard()
     {
-        return view('psikolog.dashboard');
+        $totalpasien = Pasien::count();
+        dd ($totalpasien);
+        return view('psikolog.dashboard', compact('totalpasien'));
     }
 }

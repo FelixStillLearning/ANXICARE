@@ -1,6 +1,4 @@
 <?php
-
-use App\Http\Controllers\AboutController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminPasienController;
@@ -18,8 +16,8 @@ use App\Http\Controllers\JadwalKonsulController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PsikologController;
 use App\Http\Controllers\Tambah_Jurnal_Controller;
+use App\Http\Controllers\AboutController;
 use Illuminate\Support\Facades\Route;
-use PHPUnit\Framework\Attributes\Group;
 
 Route::get('/', function () {
     return view('welcome');
@@ -45,7 +43,13 @@ Route::middleware('auth')->group(function () {
         Route::resource('admin/payments', AdminPaymentController::class)->names('admin.payments');
     });
 
-    // User Dashboard
+    // Psikolog Dashboard
+    Route::middleware('role:psikolog')->group(function () {
+        Route::get('/psikolog/dashboard', [DashboardController::class, 'psikologDashboard'])->name('psikolog.dashboard');
+        Route::get('psikolog/pasien/', [PsikologController::class, 'show'])->name('psikolog.pasien');
+    });
+
+    // Pasien Dashboard
     Route::middleware('role:pasien')->group(function (){
         Route::get('/pasien/dashboard', [DashboardController::class, 'pasienDashboard'])->name('pasien.dashboard');
         Route::resource('konsul', KonsultasiController::class);
@@ -56,9 +60,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/tentang', [AboutController::class, 'index']);
         Route::get('/psikolog/{id}', [PsikologController::class, 'show'])->name('psikolog.show');
     });
-
-    // Psikolog Dashboard
-    Route::middleware('role:psikolog')->get('/psikolog/dashboard', [DashboardController::class, 'psikologDashboard'])->name('psikolog.dashboard');
 });
+
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-require __DIR__ . '/auth.php';
+
+require __DIR__.'/auth.php';

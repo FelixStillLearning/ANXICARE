@@ -11,7 +11,7 @@ class AdminPasienController extends Controller
 {
     public function index()
     {
-        $pasiens = Pasien::all();
+        $pasiens = Pasien::with('user')->get();
         return view('admin.pasiens.index', compact('pasiens'));
     }
 

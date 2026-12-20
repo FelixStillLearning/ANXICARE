@@ -9,9 +9,9 @@ class Pasien extends Model
 {
     use HasFactory;
 
-    // Atribut yang dapat diisi secara massal
     protected $fillable = [
-        'id_user',
+        'id_user', // pastikan ini sesuai dengan kolom di database
+        'jenis_kelamin',
         'tanggal_lahir',
         'alamat',
         'foto',
@@ -31,6 +31,11 @@ class Pasien extends Model
     // Relasi dengan model User
     public function user()
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(User::class, 'id_user'); // pastikan kolom foreign key sesuai
+    }
+
+    public function jurnal()
+    {
+        return $this->hasOne(Jurnal::class, 'id_pasien');
     }
 }

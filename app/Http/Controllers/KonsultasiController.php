@@ -3,6 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Psikolog;
+use App\Models\Konsultasi;
+use App\Models\Payment;
+use App\Models\Pasien;
+use Illuminate\Support\Facades\Auth;
+use PhpParser\Node\Expr\New_;
 
 class KonsultasiController extends Controller
 {
@@ -11,7 +17,8 @@ class KonsultasiController extends Controller
      */
     public function index()
     {
-        //
+        $psikolog = Psikolog::all();
+        return view('pasien.konsul', compact('psikolog'));
     }
 
     /**
@@ -27,7 +34,25 @@ class KonsultasiController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $konsultasi = new Konsultasi();
+        $konsultasi->tanggal_konsultasi = $request->tanggal_konsultasi;
+        $konsultasi->keluhan_awal = $request->keluhan_awal;
+        $konsultasi->durasi = $request->durasi;
+        $konsultasi->id_pasien = $request->id_pasien;
+        $konsultasi->id_psikolog = $request->id_psikolog;
+
+        $konsultasi->save();
+
+        $payment = Payment::all();
+        $metode_pembayaran = ['cash', 'transfer'];
+        $pasien = Pasien::where('id_user', Auth::user()->id)->firstOrFail();
+        $konsultasi = Konsultasi::where('id_pasien', $pasien->id)
+            ->latest()
+            ->firstOrFail();
+
+        $psikolog = Psikolog::findOrFail($konsultasi->id_psikolog);
+
+        return view('pasien.payment', compact('payment', 'metode_pembayaran', 'pasien', 'konsultasi', 'psikolog'));
     }
 
     /**
@@ -35,7 +60,8 @@ class KonsultasiController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $psikolog = Psikolog::with('user')->findOrFail($id);
+        return view('psikolog.dashboard', compact('psikolog'));
     }
 
     /**
@@ -49,10 +75,7 @@ class KonsultasiController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+    public function update(Request $request, string $id) {}
 
     /**
      * Remove the specified resource from storage.

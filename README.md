@@ -1,66 +1,63 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ANXICARE
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web layanan konsultasi kesehatan mental / kecemasan (proyek mata kuliah Pemrograman Web) yang dibangun dengan **Laravel 10**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Berdasarkan routing (`routes/web.php`), controller (`app/Http/Controllers/`), dan view (`resources/views/`):
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Autentikasi & Profil**: Registrasi, login, reset password, dan pengelolaan profil (Laravel Breeze).
+- **Portal Pasien** (`resources/views/pasien/`):
+  - Dashboard pasien & halaman tentang.
+  - **Jurnal harian**: melihat, menambah, dan mengedit jurnal (`JurnalController`).
+  - **Konsultasi & Jadwal**: memilih jadwal konsultasi, mengikuti sesi konsultasi/chat (`KonsultasiController`, `JadwalKonsulController`, `ChatController`).
+  - **Pembayaran**: proses pembayaran dan verifikasi pembayaran (`payment.blade.php`, `verif_bayar.blade.php`).
+- **Portal Psikolog** (`resources/views/psikolog/`):
+  - Dashboard psikolog & daftar pasien.
+  - **Catatan konsultasi**: melihat dan membuat catatan konsultasi pasien.
+  - Manajemen profil psikolog.
+- **Portal Admin**:
+  - Manajemen pasien, psikolog, jadwal psikolog, pengguna, konsultasi, rating, dan pembayaran (`Admin*Controller`).
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Backend**: PHP 8.1+, Laravel 10, Laravel Breeze, Laravel Sanctum
+- **Frontend**: Blade Templates, Tailwind CSS 3, Alpine.js 3, Vite 5, Axios
+- **Database**: MySQL (default di `.env.example`: `kondeseling_db`)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Cara Menjalankan
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Prasyarat
+- PHP 8.1+ & Composer
+- Node.js & npm
+- MySQL
 
-### Premium Partners
+### Langkah Instalasi
+```bash
+# 1. Instal dependensi PHP dan frontend
+composer install
+npm install
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+# 2. Konfigurasi environment
+cp .env.example .env
+php artisan key:generate
+```
 
-## Contributing
+Sesuaikan koneksi database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) di `.env`, lalu jalankan:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# 3. Migrasi & seeder database
+php artisan migrate --seed
 
-## Code of Conduct
+# 4. Jalankan server pengembangan (2 terminal)
+php artisan serve
+npm run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Akses aplikasi di `http://127.0.0.1:8000`.
